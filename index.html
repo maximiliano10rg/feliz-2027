@@ -8,7 +8,7 @@ b{display:block;font-size:56px;color:#c93b78;animation:l 1.1s infinite}@keyframe
 <script>
 (async()=>{const t=document.getElementById('t'),k=location.hash.slice(1);
  if(!k){t.textContent='Este enlace está incompleto. Pide que te lo manden otra vez.';return}
- try{const r=await fetch('m.bin');if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());
+ try{const r=await fetch('m.bin',{cache:'no-cache'});if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());
   const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));
   const K=await crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt']);
   const p=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},K,d.slice(12)));
